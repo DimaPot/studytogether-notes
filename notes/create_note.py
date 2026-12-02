@@ -1,7 +1,11 @@
 # notes/create_note.py
 import datetime
 
+def _normalize_title(title: str) -> str:
+    return " ".join(title.strip().split())
+
 def create_note(title: str, author: str, text: str) -> dict:
+    title = _normalize_title(title)
     return {
         "title": title,
         "author": author,
